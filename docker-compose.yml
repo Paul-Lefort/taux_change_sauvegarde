@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:latest  # On utilise l'image directement ici
+    container_name: sauvegarde_taux_change
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=devadmin
+      - POSTGRES_PASSWORD=azerty
+      - POSTGRES_DB=taux_change
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
