@@ -31,9 +31,10 @@ try:
 
     # 4. Insertion en base de données avec SQLModel
     with Session(engine) as session:
+        date_mtn = datetime.now()
         for monnaie, taux in data['rates'].items():
             # On crée un objet pour chaque ligne
-            nouvelle_entree = TauxChange(monnaie=monnaie, taux=taux)
+            nouvelle_entree = TauxChange(monnaie=monnaie, taux=taux, date=date_mtn)
             session.add(nouvelle_entree)
 
         session.commit()
