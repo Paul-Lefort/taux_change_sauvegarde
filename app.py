@@ -84,9 +84,3 @@ def selection_tout_taux():
             })
 
         return reponse
-
-@app.get("/taux_brut")
-def tout_sans_filtre():
-    with Session(engine) as session:
-        # On prend tout, sans condition
-        return session.exec(select(TauxChange)).all()
