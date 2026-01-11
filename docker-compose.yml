@@ -7,9 +7,9 @@ services:
     ports:
       - "5432:5432"
     environment:
-      - POSTGRES_USER=devadmin
-      - POSTGRES_PASSWORD=azerty
-      - POSTGRES_DB=taux_change
+      - POSTGRES_USER=
+      - POSTGRES_PASSWORD=
+      - POSTGRES_DB=
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
